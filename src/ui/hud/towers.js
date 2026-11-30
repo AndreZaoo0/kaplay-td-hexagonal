@@ -1,4 +1,5 @@
 import { TORRES_HUD } from "../../core/config/towerConfig.js";
+import { GAME_SPRITES } from "../../data/spriteList.js";
 import { colorTextConfig } from "../colors/colorPalette.js";
 
 export function exibirTorres(k, aoSelecionar, torres = TORRES_HUD) {
@@ -12,7 +13,12 @@ export function exibirTorres(k, aoSelecionar, torres = TORRES_HUD) {
     textoDescricao = null;
   };
 
-  return torres.map(({ sprite, nome, descricao, x, y }) => {
+  return torres.map(({ id, nome, descricao, x, y }) => {
+    const sprite = GAME_SPRITES.towers.find((torre) => torre.id === id)?.name;
+    if (!sprite) {
+      throw new Error(`Sprite não encontrado para a torre com id "${id}".`);
+    }
+
     const item = k.add([
       k.sprite(sprite),
       k.pos(x, y),
