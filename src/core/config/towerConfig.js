@@ -2,23 +2,30 @@ import { MAP_CONFIG } from "../../core/config/mapConfig.js";
 
 export const RAIO_ALCANCE = 4 * 16 * MAP_CONFIG.scale;
 export const RAIO_BLOQUEIO = (16 * MAP_CONFIG.scale) / 2;
+export const TORRE_IDS = {
+  BASICA: "basic",
+  AREA: "area",
+  RAPIDA: "fast",
+  ATORDOANTE: "stun",
+};
+
 export const TORRES_HUD = [
   {
-    sprite: "tower-basic",
+    id: TORRE_IDS.BASICA,
     nome: "Torre Básica",
     descricao: "É apenas uma torre comum. Equilibrada em dano e velocidade.",
     x: 1080,
     y: 70,
   },
   {
-    sprite: "tower-area",
+    id: TORRE_IDS.AREA,
     nome: "Torre de Explosão",
     descricao: "Atinge vários inimigos próximos, mas ataca mais lentamente.",
     x: 1080,
     y: 170,
   },
   {
-    sprite: "tower-fast",
+    id: TORRE_IDS.RAPIDA,
     nome: "Torre Rápida",
     descricao:
       "Ataca rapidamente, causando grandes danos, mas com alcance limitado.",
@@ -26,7 +33,7 @@ export const TORRES_HUD = [
     y: 270,
   },
   {
-    sprite: "tower-stun",
+    id: TORRE_IDS.ATORDOANTE,
     nome: "Torre Atordoante",
     descricao: "Atordoa inimigos e reduz seu avanço. Causa quase nenhum dano.",
     x: 1080,

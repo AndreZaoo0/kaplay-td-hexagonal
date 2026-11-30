@@ -1,3 +1,5 @@
+import { TORRE_IDS } from "../core/config/towerConfig.js";
+
 export const GAME_SPRITES = {
   enemies: [
     {
@@ -13,18 +15,22 @@ export const GAME_SPRITES = {
   ],
   towers: [
     {
+      id: TORRE_IDS.BASICA,
       name: "tower-basic",
       path: "examples/sprites/Torre-Basica.png",
     },
     {
+      id: TORRE_IDS.AREA,
       name: "tower-area",
       path: "examples/sprites/Torre-Area.png",
     },
     {
+      id: TORRE_IDS.RAPIDA,
       name: "tower-fast",
       path: "examples/sprites/Torre-Rapida.png",
     },
     {
+      id: TORRE_IDS.ATORDOANTE,
       name: "tower-stun",
       path: "examples/sprites/Torre-Stun.png",
     },
