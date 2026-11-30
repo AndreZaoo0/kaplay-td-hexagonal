@@ -1,10 +1,13 @@
 import kaplay from "kaplay";
-import { mapOneSprite } from "./ui/maps/levelOne.js";
+import { LEVEL_ONE_ROUTE, LevelOne } from "./game/levels/levelOne.js";
 import { mainMenu } from "./ui/menu/mainMenu.js";
-import { createHud } from "./ui/hud/selection.js";
-import { assetsLoader } from "./system/loaders/spriteLoader.js";
-import { loadEnemyStats } from "./system/loaders/enemyLoader.js";
-import { EnemySpawning } from "./ui/maps/levelOne.js";
+import { assetsLoader } from "./core/loaders/spriteLoader.js";
+import { loadEnemyStats } from "./core/loaders/enemyLoader.js";
+import { EnemySpawning } from "./game/enemies/enemyRoute.js";
+import { createHud, createBorder } from "./ui/hud/background.js";
+import { exibirTorres } from "./ui/hud/towers.js";
+import { posicionarTorres } from "./game/towers/towerPlacement.js";
+import { loadFonts } from "./ui/fonts.js";
 // import "kaplay/global"; // uncomment if you want to use without the k. prefix
 
 const circleStats = await loadEnemyStats("circle");
@@ -13,16 +16,20 @@ const k = kaplay({
   width: 1280,
   height: 720,
   backgroundColor: [0, 0, 0],
+  font: "SmallPixaly",
 });
 
+loadFonts(k);
 assetsLoader(k);
 
 k.scene("game", () => {
   createHud(k, "background-hud", -12, -23.5, 3.0);
+  const map = LevelOne(k);
+  createBorder(k, "border-hud", 0, 0, 3.0);
+  const selecionarTorre = posicionarTorres(k, map);
+  exibirTorres(k, selecionarTorre);
 
-  mapOneSprite(k, "Mapa-Level-1", 0, 0, 3);
-
-  EnemySpawning(k, circleStats);
+  EnemySpawning(k, circleStats, LEVEL_ONE_ROUTE);
 });
 
 mainMenu(k);
