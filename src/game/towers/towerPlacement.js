@@ -1,6 +1,12 @@
-import { RAIO_ALCANCE } from "../../core/config/towerConfig.js";
 import { posicaoBloqueada } from "./towerUtils.js";
 import { colorTowerConfig } from "../../ui/colors/colorPalette.js";
+import { towerTarget } from "./towerTarget.js";
+import {
+  RAIO_ALCANCE,
+  OPACIDADE,
+  ESCALA_TORRE,
+  CAMADA_Z,
+} from "../../core/config/towerConfig.js";
 
 function criarAlcance(k, posicao, opacidade) {
   return k.add([
@@ -9,77 +15,91 @@ function criarAlcance(k, posicao, opacidade) {
     k.anchor("center"),
     k.color(colorTowerConfig(k, "alcance")),
     k.opacity(opacidade),
-    k.z(9),
+    k.z(CAMADA_Z.alcance),
+  ]);
+}
+
+function criarSpriteTorre(k, sprite, posicao, extras) {
+  return k.add([
+    k.sprite(sprite),
+    k.pos(posicao),
+    k.scale(ESCALA_TORRE),
+    k.anchor("center"),
+    ...extras,
   ]);
 }
 
 export function posicionarTorres(k, mapa) {
-  const estado = {
-    selecionada: null,
-    previa: null,
-    alcancePrevia: null,
-    posicoes: [],
-  };
+  const posicoes = [];
+  let selecionada = null;
+  let previa = null;
+  let alcancePrevia = null;
 
   const limparPrevia = () => {
-    estado.previa?.destroy();
-    estado.alcancePrevia?.destroy();
-    estado.previa = null;
-    estado.alcancePrevia = null;
+    previa?.destroy();
+    alcancePrevia?.destroy();
+    previa = alcancePrevia = null;
+  };
+
+  const cancelarSelecao = () => {
+    selecionada = null;
+    limparPrevia();
   };
 
   const selecionarTorre = (sprite) => {
-    estado.selecionada = sprite;
     limparPrevia();
-    estado.previa = k.add([
-      k.sprite(sprite),
-      k.pos(k.mousePos()),
-      k.scale(3),
-      k.anchor("left"),
-      k.color(colorTowerConfig(k, "normal")),
-      k.opacity(0.6),
-      k.z(99),
-    ]);
-    estado.alcancePrevia = criarAlcance(k, k.mousePos(), 0.2);
+    selecionada = sprite;
 
-    estado.previa.onUpdate(() => {
+    const inicio = k.mousePos();
+    const torrePrevia = criarSpriteTorre(k, sprite, inicio, [
+      k.color(colorTowerConfig(k, "normal")),
+      k.opacity(OPACIDADE.previa),
+      k.z(CAMADA_Z.previa),
+    ]);
+    const circuloPrevio = criarAlcance(k, inicio, OPACIDADE.alcanceVisivel);
+
+    torrePrevia.onUpdate(() => {
       const posicao = k.mousePos();
-      const bloqueada = posicaoBloqueada(posicao, estado.posicoes);
-      estado.previa.pos = posicao;
-      estado.alcancePrevia.pos = posicao;
-      estado.previa.color = colorTowerConfig(
+      const bloqueada = posicaoBloqueada(posicao, posicoes);
+
+      torrePrevia.pos = circuloPrevio.pos = posicao;
+      torrePrevia.color = colorTowerConfig(
         k,
         bloqueada ? "bloqueada" : "normal",
       );
-      estado.alcancePrevia.color = colorTowerConfig(
+      circuloPrevio.color = colorTowerConfig(
         k,
         bloqueada ? "bloqueada" : "alcance",
       );
     });
+
+    previa = torrePrevia;
+    alcancePrevia = circuloPrevio;
   };
 
   mapa.onClick(() => {
-    if (!estado.selecionada) return;
+    if (!selecionada) return;
 
     const posicao = k.mousePos();
-    if (posicaoBloqueada(posicao, estado.posicoes)) return;
+    if (posicaoBloqueada(posicao, posicoes)) return;
 
-    const alcance = criarAlcance(k, posicao, 0);
-    const torre = k.add([
-      k.sprite(estado.selecionada),
-      k.pos(posicao),
-      k.scale(4),
-      k.anchor("center"),
+    const alcance = criarAlcance(k, posicao, OPACIDADE.alcanceOculto);
+    const torre = criarSpriteTorre(k, selecionada, posicao, [
+      k.rotate(),
       k.area(),
-      k.z(10),
+      k.z(CAMADA_Z.torre),
     ]);
 
-    estado.posicoes.push({ x: posicao.x, y: posicao.y });
-    torre.onHover(() => (alcance.opacity = 0.2));
-    torre.onHoverEnd(() => (alcance.opacity = 0));
-    estado.selecionada = null;
-    limparPrevia();
+    torre.onUpdate(() => towerTarget(k, torre, RAIO_ALCANCE));
+    torre.onHover(() => (alcance.opacity = OPACIDADE.alcanceVisivel));
+    torre.onHoverEnd(() => (alcance.opacity = OPACIDADE.alcanceOculto));
+    torre.onDestroy(() => alcance.destroy());
+
+    posicoes.push({ x: posicao.x, y: posicao.y });
+    cancelarSelecao();
   });
+
+  k.onKeyPress("escape", cancelarSelecao);
 
   return selecionarTorre;
 }

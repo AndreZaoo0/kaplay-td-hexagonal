@@ -24,3 +24,11 @@ $ bun run zip
 ```
 
 will build your game and package into a .zip file, you can upload to your server or itch.io / newground etc.
+
+## Enemy targeting
+
+`EnemySpawning` moves enemies through the route passed to it. Enemies receive
+the shared `enemy` tag and route progress, so towers can lock onto the most
+advanced enemy in range. To use another enemy sprite or shape, pass a factory
+with the same `(k, x, y, stats)` signature as the fourth argument to
+`EnemySpawning`.

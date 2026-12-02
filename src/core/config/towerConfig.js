@@ -2,11 +2,25 @@ import { MAP_CONFIG } from "../../core/config/mapConfig.js";
 
 export const RAIO_ALCANCE = 4 * 16 * MAP_CONFIG.scale;
 export const RAIO_BLOQUEIO = (16 * MAP_CONFIG.scale) / 2;
+export const TOWER_AIM_OFFSET = 90;
+export const ESCALA_TORRE = 4;
+
 export const TORRE_IDS = {
   BASICA: "basic",
   AREA: "area",
   RAPIDA: "fast",
   ATORDOANTE: "stun",
+};
+export const OPACIDADE = {
+  previa: 0.6,
+  alcanceVisivel: 0.2,
+  alcanceOculto: 0,
+};
+
+export const CAMADA_Z = {
+  alcance: 9,
+  torre: 10,
+  previa: 99,
 };
 
 export const TORRES_HUD = [
