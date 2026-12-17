@@ -32,3 +32,8 @@ the shared `enemy` tag and route progress, so towers can lock onto the most
 advanced enemy in range. To use another enemy sprite or shape, pass a factory
 with the same `(k, x, y, stats)` signature as the fourth argument to
 `EnemySpawning`.
+
+Placed towers fire a projectile at their selected target once per second.
+Enemies start with one health point, so the current one-point projectile
+defeats them on contact. Adjust `ATTACK_INTERVAL`, `PROJECTILE_SPEED`, and
+`TOWER_DAMAGE` in `src/game/towers/towerAttack.js` to tune the attack.

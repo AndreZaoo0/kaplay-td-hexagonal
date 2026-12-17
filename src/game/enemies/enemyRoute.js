@@ -4,6 +4,7 @@ import { ENEMY_TAG } from "../../core/config/enemyConfig.js";
 function spawnEnemy(k, stats, route, routeDistances, createEnemy) {
   const enemy = createEnemy(k, route[0].x, route[0].y, stats);
   enemy.use(ENEMY_TAG);
+  enemy.use(k.health(1));
   enemy.routeProgress = 0;
   let targetIndex = 1;
 
