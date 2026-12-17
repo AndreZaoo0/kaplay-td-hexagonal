@@ -1,26 +1,15 @@
-# Folder structure
-
-- `src` - source code for your kaplay project
-- `dist` - distribution folder, contains your index.html, built js bundle and static assets
-
-## Development
+# Build
 
 ```sh
-$ bun run dev
+bun run build
 ```
 
-will start a dev server at http://localhost:5173
+Gera os arquivos de produção na pasta `dist/`.
 
-## Distribution
+<!-- Abrir aplicação -->
 
-```sh
-$ bun run build
-```
+terminal 1
+bun dev:api
 
-will build your js files into `dist/`
-
-```sh
-$ bun run zip
-```
-
-will build your game and package into a .zip file, you can upload to your server or itch.io / newground etc.
+terminal 2
+bun dev

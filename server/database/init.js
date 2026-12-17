@@ -32,4 +32,4 @@ db.query(
     dead_value = excluded.dead_value,
     sprite_key = excluded.sprite_key
 `,
-).run("circle", "standard", 12, 2, 1, 5, "Inimigo-Comum-Circle");
+).run("circle", "standard", 50, 2, 1, 5, "Inimigo-Comum-Circle");

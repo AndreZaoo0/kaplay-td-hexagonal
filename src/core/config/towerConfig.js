@@ -2,6 +2,7 @@ import { MAP_CONFIG } from "../../core/config/mapConfig.js";
 
 export const RAIO_ALCANCE = 4 * 16 * MAP_CONFIG.scale;
 export const RAIO_BLOQUEIO = (16 * MAP_CONFIG.scale) / 2;
+
 export const TORRE_IDS = {
   BASICA: "basic",
   AREA: "area",
