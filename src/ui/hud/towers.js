@@ -27,7 +27,7 @@ export function exibirTorres(k, aoSelecionar, torres = TORRES_HUD) {
       k.z(101),
     ]);
 
-    item.onClick(() => aoSelecionar(sprite));
+    item.onClick(() => aoSelecionar(sprite, id));
     item.onHover(() => {
       limparDescricao();
 

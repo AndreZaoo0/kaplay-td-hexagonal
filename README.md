@@ -1,34 +1,15 @@
-# Folder structure
-
-- `src` - source code for your kaplay project
-- `dist` - distribution folder, contains your index.html, built js bundle and static assets
-
-## Development
+# Build
 
 ```sh
-$ bun run dev
+bun run build
 ```
 
-will start a dev server at http://localhost:5173
+Gera os arquivos de produção na pasta `dist/`.
 
-## Distribution
+<!-- Abrir aplicação -->
 
-```sh
-$ bun run build
-```
+terminal 1
+bun dev:api
 
-will build your js files into `dist/`
-
-```sh
-$ bun run zip
-```
-
-will build your game and package into a .zip file, you can upload to your server or itch.io / newground etc.
-
-## Enemy targeting
-
-`EnemySpawning` moves enemies through the route passed to it. Enemies receive
-the shared `enemy` tag and route progress, so towers can lock onto the most
-advanced enemy in range. To use another enemy sprite or shape, pass a factory
-with the same `(k, x, y, stats)` signature as the fourth argument to
-`EnemySpawning`.
+terminal 2
+bun dev

@@ -35,6 +35,12 @@ export const GAME_SPRITES = {
       path: "examples/sprites/Torre-Stun.png",
     },
   ],
+  projectiles: [
+    {
+      name: "projectile-basic",
+      path: "examples/sprites/Disparo-Basico.png",
+    },
+  ],
   hud: [
     {
       name: "background-hud",

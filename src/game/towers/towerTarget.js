@@ -1,5 +1,5 @@
 import { ENEMY_TAG } from "../../core/config/enemyConfig.js";
-import { TOWER_AIM_OFFSET } from "../../core/config/towerConfig.js";
+import { TOWER_AIM_OFFSET } from "../../ui/towers/visualConfig.js";
 
 export function selectTowerTarget(tower, enemies, range) {
   const rangeSq = range * range;
@@ -30,3 +30,4 @@ export function towerTarget(k, tower, range) {
 
   return target;
 }
+

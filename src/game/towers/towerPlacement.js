@@ -1,12 +1,12 @@
 import { posicaoBloqueada } from "./towerUtils.js";
 import { colorTowerConfig } from "../../ui/colors/colorPalette.js";
-import { towerTarget } from "./towerTarget.js";
+import { towerAttackSystem } from "./towerAttack.js";
 import {
-  RAIO_ALCANCE,
-  OPACIDADE,
-  ESCALA_TORRE,
   CAMADA_Z,
-} from "../../core/config/towerConfig.js";
+  ESCALA_TORRE,
+  OPACIDADE,
+} from "../../ui/towers/visualConfig.js";
+import { RAIO_ALCANCE } from "../../core/config/towerConfig.js";
 
 function criarAlcance(k, posicao, opacidade) {
   return k.add([
@@ -32,6 +32,7 @@ function criarSpriteTorre(k, sprite, posicao, extras) {
 export function posicionarTorres(k, mapa) {
   const posicoes = [];
   let selecionada = null;
+  let idSelecionado = null;
   let previa = null;
   let alcancePrevia = null;
 
@@ -43,12 +44,14 @@ export function posicionarTorres(k, mapa) {
 
   const cancelarSelecao = () => {
     selecionada = null;
+    idSelecionado = null;
     limparPrevia();
   };
 
-  const selecionarTorre = (sprite) => {
+  const selecionarTorre = (sprite, id) => {
     limparPrevia();
     selecionada = sprite;
+    idSelecionado = id;
 
     const inicio = k.mousePos();
     const torrePrevia = criarSpriteTorre(k, sprite, inicio, [
@@ -90,7 +93,9 @@ export function posicionarTorres(k, mapa) {
       k.z(CAMADA_Z.torre),
     ]);
 
-    torre.onUpdate(() => towerTarget(k, torre, RAIO_ALCANCE));
+    torre.towerId = idSelecionado;
+    torre.attackCooldown = 0;
+    torre.onUpdate(() => towerAttackSystem(k, torre, RAIO_ALCANCE));
     torre.onHover(() => (alcance.opacity = OPACIDADE.alcanceVisivel));
     torre.onHoverEnd(() => (alcance.opacity = OPACIDADE.alcanceOculto));
     torre.onDestroy(() => alcance.destroy());
