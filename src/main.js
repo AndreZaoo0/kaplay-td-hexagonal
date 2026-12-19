@@ -1,5 +1,5 @@
 import kaplay from "kaplay";
-import { LEVEL_ONE_ROUTE, LevelOne } from "./game/levels/levelOne.js";
+import { LevelOne } from "./game/levels/levelOne.js";
 import { mainMenu } from "./ui/menu/mainMenu.js";
 import { assetsLoader } from "./core/loaders/spriteLoader.js";
 import { loadEnemyStats } from "./core/loaders/enemyLoader.js";
@@ -24,12 +24,11 @@ assetsLoader(k);
 
 k.scene("game", () => {
   createHud(k, "background-hud", -12, -23.5, 3.0);
-  const map = LevelOne(k);
+  const { map, route } = LevelOne(k, "Mapa-Level-1", false);
   createBorder(k, "border-hud", 0, 0, 3.0);
   const selecionarTorre = posicionarTorres(k, map);
   exibirTorres(k, selecionarTorre);
-
-  EnemySpawning(k, circleStats, LEVEL_ONE_ROUTE);
+  EnemySpawning(k, circleStats, route);
 });
 
 mainMenu(k);

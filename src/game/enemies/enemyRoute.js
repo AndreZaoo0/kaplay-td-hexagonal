@@ -1,51 +1,61 @@
 import { circulo } from "./circle.js";
 import { ENEMY_TAG } from "../../core/config/enemyConfig.js";
 
-function spawnEnemy(k, stats, route, routeDistances, createEnemy) {
-  const enemy = createEnemy(k, route[0].x, route[0].y, stats);
-  enemy.use(ENEMY_TAG);
-  enemy.use(k.health(1));
+export function moveEnemyAlongRoute(k, enemy, routeData, speed = 100) {
+  const { waypoints, distances } = routeData;
+  let index = 1;
   enemy.routeProgress = 0;
-  let targetIndex = 1;
 
-  enemy.onUpdate(() => {
-    const offset = route[targetIndex].sub(enemy.pos);
-    enemy.routeProgress = routeDistances[targetIndex] - offset.len();
+  const loop = enemy.onUpdate(() => {
+    let step = speed * k.dt();
 
-    if (offset.len() >= 8) {
-      const direction = offset.unit();
-      enemy.move(
-        direction.x * stats.moveSpeed,
-        direction.y * stats.moveSpeed,
-      );
+    while (step > 0 && index < waypoints.length) {
+      const target = waypoints[index];
+      const dist = enemy.pos.dist(target);
+
+      if (dist > step) {
+        enemy.pos = enemy.pos.add(target.sub(enemy.pos).unit().scale(step));
+        break;
+      }
+
+      enemy.pos = target.clone();
+      step -= dist;
+      index++;
+    }
+
+    if (index >= waypoints.length) {
+      enemy.routeProgress = distances.at(-1);
+      loop.cancel();
+      enemy.onRouteFinished?.();
       return;
     }
 
-    if (targetIndex === route.length - 1) {
-      enemy.destroy();
-      return;
-    }
-
-    targetIndex += 1;
+    enemy.routeProgress = distances[index] - waypoints[index].dist(enemy.pos);
   });
 }
 
-export function EnemySpawning(k, stats, route, createEnemy = circulo.create) {
-  if (!route || route.length < 2) {
+export function EnemySpawning(
+  k,
+  stats,
+  routeData,
+  createEnemy = circulo.create,
+) {
+  if (!routeData?.waypoints || routeData.waypoints.length < 2) {
     throw new Error("A rota do mapa deve conter ao menos dois pontos.");
   }
 
-  const waypoints = route.map(({ x, y }) => k.vec2(x, y));
-  const routeDistances = [0];
-  for (let index = 1; index < waypoints.length; index += 1) {
-    routeDistances.push(
-      routeDistances[index - 1] + waypoints[index].dist(waypoints[index - 1]),
-    );
-  }
+  const startPos = routeData.waypoints[0];
 
   return k.loop(
     2,
-    () => spawnEnemy(k, stats, waypoints, routeDistances, createEnemy),
+    () => {
+      const enemy = createEnemy(k, startPos.x, startPos.y, stats);
+      enemy.use(ENEMY_TAG);
+      enemy.use(k.health(1));
+      enemy.use(k.z(100));
+      enemy.onRouteFinished = () => enemy.destroy();
+      moveEnemyAlongRoute(k, enemy, routeData, stats.moveSpeed);
+    },
     20,
     true,
   );
